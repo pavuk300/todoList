@@ -1,17 +1,19 @@
 package com.example.prac2_1.data.local
 
-import kotlinx.serialization.Serializable
+import android.content.Context
+import com.example.prac2_1.data.model.TodoItemDto
 import kotlinx.serialization.json.Json
 
 
-@Serializable
-data class TodoCard(
-    val id : Int,
-    val title : String,
-    val description : String,
-    val isComplete : Boolean
-)
 
-fun parseJson(json : String) : List<TodoCard> {
-    return Json.decodeFromString(json)
+class TodoJsonDataSource(private val context: Context) {
+
+    fun readJson(): List<TodoItemDto> {
+        val json = context.assets
+            .open("cards.json")
+            .bufferedReader()
+            .use { it.readText() }
+
+        return Json.decodeFromString<List<TodoItemDto>>(json)
+    }
 }
