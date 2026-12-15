@@ -6,9 +6,9 @@ import kotlinx.serialization.json.Json
 
 
 
-class TodoJsonDataSource(private val context: Context) {
+class TodoJsonDataSource(private val context: Context) : TodoDataSource {
 
-    fun readJson(): List<TodoItemDto> {
+    override fun readJson(): List<TodoItemDto> {
         val json = context.assets
             .open("cards.json")
             .bufferedReader()

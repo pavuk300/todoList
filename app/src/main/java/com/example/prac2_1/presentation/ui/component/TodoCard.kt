@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.prac2_1.domain.model.TodoItem
 
@@ -29,7 +30,8 @@ fun TodoCard(
             verticalAlignment = Alignment.CenterVertically) {
             Checkbox(
                 checked = todo.isCompleted,
-                onCheckedChange = onToggle
+                onCheckedChange = onToggle,
+                modifier = Modifier.testTag("todo_checkbox_${todo.id}")
             )
             Column {
                 Text(todo.title)

@@ -1,13 +1,13 @@
 package com.example.prac2_1.data.repository
 
-import com.example.prac2_1.data.local.TodoJsonDataSource
+import com.example.prac2_1.data.local.TodoDataSource
 import com.example.prac2_1.domain.model.TodoItem
 import com.example.prac2_1.domain.repository.TodoRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class TodoRepositoryImpl(
-    private val dataSource: TodoJsonDataSource
+    private val dataSource: TodoDataSource
 ) : TodoRepository {
 
     private val todoItems = mutableListOf<TodoItem>()
