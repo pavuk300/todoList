@@ -31,7 +31,7 @@ fun TodoCard(
                 checked = todo.isCompleted,
                 onCheckedChange = onToggle
             )
-            Column() {
+            Column {
                 Text(todo.title)
                 Text(todo.description)
             }

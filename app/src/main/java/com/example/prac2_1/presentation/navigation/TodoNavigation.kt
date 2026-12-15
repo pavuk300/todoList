@@ -1,6 +1,8 @@
 package com.example.prac2_1.presentation.navigation
 
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -14,9 +16,11 @@ import com.example.prac2_1.presentation.viewmodel.TodoViewModel
 @Composable
 fun TodoNavigation(
     viewModel: TodoViewModel,
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    modifier: Modifier
 ) {
-    NavHost(navController, startDestination = "todos") {
+    NavHost(navController, startDestination = "todos",
+        modifier = modifier) {
         composable("todos") {
             TodoListScreen(viewModel) {todoId ->
                 navController.navigate("details/$todoId")
